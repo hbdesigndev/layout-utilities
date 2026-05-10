@@ -2,12 +2,14 @@
 
 A lightweight, classname-driven CSS utility library for building layouts with CSS Grid, Flexbox, CSS multi-column, and logical spacing properties. No build step, no dependencies — drop in the stylesheet and go.
 
+I like to namespace my work, so feel free to swap out the “hb-” prefix and make it your own.
+
 ## Files
 
 | File | Purpose |
 |------|---------|
 | `hb-layout-utilities.css` | The utility stylesheet — link this in your project |
-| `hb-layout-guide.html` | Interactive reference guide — open in a browser |
+| `hb-layout-guide.html` | Reference guide — open in a browser |
 
 ## What's included
 
