@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HB Layout Utilities — Reference Guide</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg:        #f9f9f8;
+      --color-surface:   #ffffff;
+      --color-border:    #e4e4e0;
+      --color-text:      #1a1a1a;
+      --color-muted:     #6b6b6b;
+      --color-code-bg:   #f1f0ed;
+      --color-accent:    #1a1a1a;
+      --color-tag-grid:  #dbeafe;
+      --color-tag-flex:  #dcfce7;
+      --color-tag-space: #fef9c3;
+      --color-tag-col:   #fce7f3;
+      --font-sans:       system-ui, -apple-system, sans-serif;
+      --font-mono:       "SF Mono", "Fira Mono", "Cascadia Code", monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--color-text);
+      background: var(--color-bg);
+      padding: 3rem 2rem;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ---- Header ---- */
+    .guide-header {
+      margin-block-end: 3rem;
+      padding-block-end: 2rem;
+      border-bottom: 2px solid var(--color-text);
+    }
+    .guide-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .guide-header p {
+      color: var(--color-muted);
+      margin-block-start: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* ---- TOC ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-block-end: 3rem;
+    }
+    .toc a {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background: var(--color-code-bg);
+      color: var(--color-text);
+      text-decoration: none;
+      border: 1px solid var(--color-border);
+    }
+    .toc a:hover { background: var(--color-border); }
+
+    /* ---- Section ---- */
+    .section {
+      margin-block-end: 4rem;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-block-end: 0.75rem;
+    }
+    .section-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      margin-block-end: 1rem;
+      max-width: 68ch;
+    }
+    .tag {
+      font-size: 0.65rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+    }
+    .tag--grid  { background: var(--color-tag-grid);  color: #1e3a8a; }
+    .tag--flex  { background: var(--color-tag-flex);  color: #14532d; }
+    .tag--space { background: var(--color-tag-space); color: #713f12; }
+    .tag--col   { background: var(--color-tag-col);   color: #831843; }
+
+    /* ---- Tables ---- */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      background: var(--color-surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead th {
+      background: var(--color-code-bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-muted);
+      padding: 0.6rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--color-border);
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fafaf9; }
+    td {
+      padding: 0.55rem 1rem;
+      vertical-align: top;
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--color-code-bg);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    td code { background: none; padding: 0; }
+    .td-class code {
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+    .td-prop { color: var(--color-muted); font-size: 0.82rem; font-family: var(--font-mono); }
+    .td-val  { font-family: var(--font-mono); font-size: 0.82rem; color: #2563eb; }
+    .td-desc { font-size: 0.83rem; color: var(--color-muted); }
+    .td-note { font-size: 0.78rem; color: var(--color-muted); font-style: italic; }
+
+    /* ---- Subsection label ---- */
+    .subsection-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-muted);
+      padding: 0.5rem 1rem;
+      background: #fafaf9;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    /* ---- Compact scale table ---- */
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1px;
+      background: var(--color-border);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .scale-cell {
+      background: var(--color-surface);
+      padding: 0.5rem 0.75rem;
+    }
+    .scale-cell .sc-suffix { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; }
+    .scale-cell .sc-val    { font-family: var(--font-mono); font-size: 0.78rem; color: #2563eb; }
+
+    /* ---- Prefix legend ---- */
+    .prefix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-block-end: 1.5rem;
+    }
+    @media (max-width: 700px) { .prefix-grid { grid-template-columns: 1fr; } }
+    .prefix-group {
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--color-surface);
+    }
+    .prefix-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-muted);
+      padding: 0.5rem 1rem;
+      background: var(--color-code-bg);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .prefix-row {
+      display: grid;
+      grid-template-columns: 5rem 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--color-border);
+      padding: 0.45rem 1rem;
+      font-size: 0.82rem;
+    }
+    .prefix-row:last-child { border-bottom: none; }
+    .prefix-row .pr-key  { font-family: var(--font-mono); font-weight: 600; }
+    .prefix-row .pr-prop { font-family: var(--font-mono); color: var(--color-muted); font-size: 0.78rem; }
+    .prefix-row .pr-side { color: var(--color-muted); font-size: 0.78rem; }
+
+    /* ---- Example block ---- */
+    .example {
+      margin-block-start: 1rem;
+      border: 1px dashed var(--color-border);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      background: #fafaf9;
+    }
+    .example strong { font-weight: 600; }
+    .example code { background: var(--color-code-bg); padding: 0.1rem 0.35rem; border-radius: 3px; }
+
+    /* ---- Divider ---- */
+    hr { border: none; border-top: 1px solid var(--color-border); margin-block: 2rem; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="guide-header">
+    <h1>HB Layout Utilities</h1>
+    <p>Reference guide for <code>hb-layout-utilities.css</code> — grid, flexbox, multi-column, and logical spacing utilities.</p>
+  </header>
+
+  <nav class="toc">
+    <a href="#grid-base">Grid Base</a>
+    <a href="#grid-placement">Column Placement</a>
+    <a href="#grid-spans">Col &amp; Row Spans</a>
+    <a href="#grid-flow">Auto Flow</a>
+    <a href="#grid-gap">Gap</a>
+    <a href="#grid-place">Place Items &amp; Content</a>
+    <a href="#flex-base">Flex Base</a>
+    <a href="#flex-direction">Direction &amp; Wrap</a>
+    <a href="#flex-items">Item Sizing</a>
+    <a href="#flex-columns">Column Widths</a>
+    <a href="#flex-alignment">Alignment</a>
+    <a href="#multicolumn">Multi-Column</a>
+    <a href="#spacing-prefixes">Spacing Prefixes</a>
+    <a href="#spacing-scale">Spacing Scale</a>
+    <a href="#responsive">Responsive</a>
+  </nav>
+
+
+  <!-- ============================================================
+       GRID BASE
+  ============================================================ -->
+  <section class="section" id="grid-base">
+    <div class="section-header">
+      <h2>Grid Base &amp; Column Templates</h2>
+      <span class="tag tag--grid">Grid</span>
+    </div>
+    <p class="section-desc">Apply <code>.hb-grid</code> to create a CSS Grid container with a default <code>2rem</code> gap and auto rows. Add a column modifier to define equal-width columns.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-class"><code>.hb-grid</code></td>
+            <td class="td-prop">display / gap / grid-template-rows</td>
+            <td class="td-val">grid / 2rem / auto</td>
+            <td class="td-desc">Base container. No column template — children flow to one column unless a modifier is added.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid--2</code> … <code>.hb-grid--12</code></td>
+            <td class="td-prop">grid-template-columns</td>
+            <td class="td-val">repeat(N, 1fr)</td>
+            <td class="td-desc">Creates N equal-width columns. Always pair with <code>.hb-grid</code>.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid--keep-mobile</code></td>
+            <td class="td-prop">display</td>
+            <td class="td-val">grid !important</td>
+            <td class="td-desc">Overrides the mobile breakpoint that collapses grids to <code>block</code>. Use when a grid must stay intact on small screens.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="example">
+      <strong>Example:</strong> <code>&lt;div class="hb-grid hb-grid--3 hb-grid__gap--2"&gt;</code> — 3 equal columns, 2rem gap.
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       COLUMN PLACEMENT
+  ============================================================ -->
+  <section class="section" id="grid-placement">
+    <div class="section-header">
+      <h2>Column Placement — Explicit Lines</h2>
+      <span class="tag tag--grid">Grid</span>
+    </div>
+    <p class="section-desc">Place a child at exact grid-line start and end positions. The class format is <code>.hb-grid__col--{start}-{end}</code>. Grid lines are numbered from 1; end line is exclusive.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class Pattern</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-class"><code>.hb-grid__col--1-7</code></td>
+            <td class="td-prop">grid-column</td>
+            <td class="td-val">1 / 7</td>
+            <td class="td-desc">Starts at line 1, ends before line 7 (spans 6 columns in a 12-col grid).</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__col--7-13</code></td>
+            <td class="td-prop">grid-column</td>
+            <td class="td-val">7 / 13</td>
+            <td class="td-desc">Starts at line 7, ends before line 13 (right-half of a 12-col grid).</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__col--{S}-{E}</code></td>
+            <td class="td-prop">grid-column</td>
+            <td class="td-val">S / E</td>
+            <td class="td-desc">Available for all combinations where S is 1–13 and E is S–13. Use when you need a fixed start point.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="example">
+      <strong>Tip:</strong> Prefer <code>.hb-grid__col-span--N</code> when you don't care about the start position — it's more flexible.
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SPANS
+  ============================================================ -->
+  <section class="section" id="grid-spans">
+    <div class="section-header">
+      <h2>Column &amp; Row Spans</h2>
+      <span class="tag tag--grid">Grid</span>
+    </div>
+    <p class="section-desc">Span classes let an item stretch across multiple columns or rows without specifying a start line. The grid places the item automatically then stretches it.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr class="subsection-label" style="background:#fafaf9;">
+            <td colspan="4" class="subsection-label">Column spans</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__col-span--1</code> … <code>--12</code></td>
+            <td class="td-prop">grid-column</td>
+            <td class="td-val">span N</td>
+            <td class="td-desc">Item spans N columns from its auto-placed start position.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__col-span--full</code></td>
+            <td class="td-prop">grid-column</td>
+            <td class="td-val">1 / -1</td>
+            <td class="td-desc">Stretches across the entire grid track regardless of column count.</td>
+          </tr>
+          <tr>
+            <td colspan="4" class="subsection-label">Row spans</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__row-span--1</code> … <code>--12</code></td>
+            <td class="td-prop">grid-row</td>
+            <td class="td-val">span N</td>
+            <td class="td-desc">Item spans N rows. Useful for tall feature cards in a grid.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__row-span--full</code></td>
+            <td class="td-prop">grid-row</td>
+            <td class="td-val">1 / -1</td>
+            <td class="td-desc">Spans all rows in the explicit grid.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="example">
+      <strong>Example:</strong> <code>&lt;div class="hb-grid__col-span--full"&gt;</code> — full-bleed row inside any column grid.
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       AUTO FLOW
+  ============================================================ -->
+  <section class="section" id="grid-flow">
+    <div class="section-header">
+      <h2>Grid Auto Flow</h2>
+      <span class="tag tag--grid">Grid</span>
+    </div>
+    <p class="section-desc">Controls how the browser places auto-placed items. The <code>dense</code> keyword fills gaps left by larger items.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-class"><code>.hb-grid__flow-row-dense</code></td>
+            <td class="td-prop">grid-auto-flow</td>
+            <td class="td-val">row dense</td>
+            <td class="td-desc">Fills rows densely, potentially reordering items to fill holes. Use for image mosaics or card grids with mixed sizes.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__flow-col-dense</code></td>
+            <td class="td-prop">grid-auto-flow</td>
+            <td class="td-val">column dense</td>
+            <td class="td-desc">Same as row-dense but flows items column-first.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       GAP
+  ============================================================ -->
+  <section class="section" id="grid-gap">
+    <div class="section-header">
+      <h2>Gap Utilities</h2>
+      <span class="tag tag--grid">Grid</span>
+      <span class="tag tag--flex">Flex</span>
+    </div>
+    <p class="section-desc">Control spacing between grid or flex children. All values use <code>rem</code> units. Gap classes work on both <code>.hb-grid</code> and <code>.hb-flex</code> containers.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class Prefix</th><th>Property</th><th>Axis</th><th>Available Values</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-class"><code>.hb-grid__gap--N</code></td>
+            <td class="td-prop">gap</td>
+            <td class="td-desc">Both axes</td>
+            <td class="td-desc">0, 0_5, 1–12</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__col-gap--N</code></td>
+            <td class="td-prop">column-gap</td>
+            <td class="td-desc">Inline (horizontal)</td>
+            <td class="td-desc">0, 0_5, 1–6, 8, 10, 12</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__row-gap--N</code></td>
+            <td class="td-prop">row-gap</td>
+            <td class="td-desc">Block (vertical)</td>
+            <td class="td-desc">0, 0_5, 1–6, 8, 10, 12</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__gap--N</code></td>
+            <td class="td-prop">gap</td>
+            <td class="td-desc">Both axes</td>
+            <td class="td-desc">0, 0_5, 1–12</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="example">
+      <strong>Note:</strong> The suffix <code>0_5</code> represents <code>0.5rem</code> (hyphens can't appear in class names at that position, so an underscore is used).
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PLACE ITEMS / CONTENT
+  ============================================================ -->
+  <section class="section" id="grid-place">
+    <div class="section-header">
+      <h2>Place Items &amp; Place Content</h2>
+      <span class="tag tag--grid">Grid</span>
+    </div>
+    <p class="section-desc"><code>place-items</code> aligns all children within their grid cells (shorthand for <code>align-items</code> + <code>justify-items</code>). <code>place-content</code> distributes the grid tracks within the container (shorthand for <code>align-content</code> + <code>justify-content</code>).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4" class="subsection-label">place-items — aligns children inside their cells</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__place-items--start</code></td>
+            <td class="td-prop">place-items</td>
+            <td class="td-val">start</td>
+            <td class="td-desc">Children snap to the start corner of their cell.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__place-items--center</code></td>
+            <td class="td-prop">place-items</td>
+            <td class="td-val">center</td>
+            <td class="td-desc">Centers children both horizontally and vertically in their cell.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__place-items--end</code></td>
+            <td class="td-prop">place-items</td>
+            <td class="td-val">end</td>
+            <td class="td-desc">Children snap to the end corner of their cell.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__place-items--stretch</code></td>
+            <td class="td-prop">place-items</td>
+            <td class="td-val">stretch</td>
+            <td class="td-desc">Children fill their entire cell (default behavior).</td>
+          </tr>
+          <tr><td colspan="4" class="subsection-label">place-content — distributes grid tracks within the container</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__place-content--start</code></td>
+            <td class="td-prop">place-content</td>
+            <td class="td-val">start</td>
+            <td class="td-desc">Packs tracks toward the start of the container.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__place-content--center</code></td>
+            <td class="td-prop">place-content</td>
+            <td class="td-val">center</td>
+            <td class="td-desc">Centers all tracks in the container.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__place-content--end</code></td>
+            <td class="td-prop">place-content</td>
+            <td class="td-val">end</td>
+            <td class="td-desc">Packs tracks toward the end.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__place-content--between</code></td>
+            <td class="td-prop">place-content</td>
+            <td class="td-val">space-between</td>
+            <td class="td-desc">Spreads tracks with equal space between them.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__place-content--around</code></td>
+            <td class="td-prop">place-content</td>
+            <td class="td-val">space-around</td>
+            <td class="td-desc">Equal space around each track.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-grid__place-content--evenly</code></td>
+            <td class="td-prop">place-content</td>
+            <td class="td-val">space-evenly</td>
+            <td class="td-desc">Truly equal space between tracks and container edges.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FLEX BASE
+  ============================================================ -->
+  <section class="section" id="flex-base">
+    <div class="section-header">
+      <h2>Flexbox Base</h2>
+      <span class="tag tag--flex">Flex</span>
+    </div>
+    <p class="section-desc">Apply <code>.hb-flex</code> to create a flex container. All other flex utilities are modifiers on this base.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-class"><code>.hb-flex</code></td>
+            <td class="td-prop">display</td>
+            <td class="td-val">flex</td>
+            <td class="td-desc">Creates a flex formatting context. Default direction is row.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex--keep-mobile</code></td>
+            <td class="td-prop">display / flex-direction</td>
+            <td class="td-val">flex !important / row !important</td>
+            <td class="td-desc">Prevents the mobile breakpoint from collapsing flex to column. Keeps the row layout on small screens.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FLEX DIRECTION / WRAP
+  ============================================================ -->
+  <section class="section" id="flex-direction">
+    <div class="section-header">
+      <h2>Flex Direction &amp; Wrap</h2>
+      <span class="tag tag--flex">Flex</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4" class="subsection-label">Direction</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__row</code></td>
+            <td class="td-prop">flex-direction</td>
+            <td class="td-val">row</td>
+            <td class="td-desc">Children flow left to right (default).</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__column</code></td>
+            <td class="td-prop">flex-direction</td>
+            <td class="td-val">column</td>
+            <td class="td-desc">Children stack top to bottom.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__row--reverse</code></td>
+            <td class="td-prop">flex-direction</td>
+            <td class="td-val">row-reverse</td>
+            <td class="td-desc">Children flow right to left.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__column--reverse</code></td>
+            <td class="td-prop">flex-direction</td>
+            <td class="td-val">column-reverse</td>
+            <td class="td-desc">Children stack bottom to top.</td>
+          </tr>
+          <tr><td colspan="4" class="subsection-label">Wrap</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__wrap</code></td>
+            <td class="td-prop">flex-wrap</td>
+            <td class="td-val">wrap</td>
+            <td class="td-desc">Children wrap onto new lines when they overflow the container.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__nowrap</code></td>
+            <td class="td-prop">flex-wrap</td>
+            <td class="td-val">nowrap</td>
+            <td class="td-desc">Children stay on one line (may overflow or shrink).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FLEX ITEM SIZING
+  ============================================================ -->
+  <section class="section" id="flex-items">
+    <div class="section-header">
+      <h2>Flex Item Sizing</h2>
+      <span class="tag tag--flex">Flex</span>
+    </div>
+    <p class="section-desc">Applied to flex <em>children</em> to control how they grow, shrink, or hold their size.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4" class="subsection-label">Shorthand</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__item--1</code></td>
+            <td class="td-prop">flex</td>
+            <td class="td-val">1 1 auto</td>
+            <td class="td-desc">Grows and shrinks freely from its natural size. Most common "fill available space" class.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__item--none</code></td>
+            <td class="td-prop">flex</td>
+            <td class="td-val">none</td>
+            <td class="td-desc">Item is completely inflexible — keeps its natural size.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__item--auto</code></td>
+            <td class="td-prop">flex</td>
+            <td class="td-val">0 1 auto</td>
+            <td class="td-desc">Shrinks if needed but never grows beyond its natural size.</td>
+          </tr>
+          <tr><td colspan="4" class="subsection-label">Individual axes</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__grow</code></td>
+            <td class="td-prop">flex-grow</td>
+            <td class="td-val">1</td>
+            <td class="td-desc">Item absorbs all available positive free space.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__grow--0</code></td>
+            <td class="td-prop">flex-grow</td>
+            <td class="td-val">0</td>
+            <td class="td-desc">Item never grows, even if space is available.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__shrink</code></td>
+            <td class="td-prop">flex-shrink</td>
+            <td class="td-val">1</td>
+            <td class="td-desc">Item shrinks proportionally when the container is too small.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__shrink--0</code></td>
+            <td class="td-prop">flex-shrink</td>
+            <td class="td-val">0</td>
+            <td class="td-desc">Item never shrinks — will overflow if necessary. Useful for fixed-size sidebars or icons.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FLEX COLUMN WIDTHS
+  ============================================================ -->
+  <section class="section" id="flex-columns">
+    <div class="section-header">
+      <h2>Flex Column Width Utilities</h2>
+      <span class="tag tag--flex">Flex</span>
+    </div>
+    <p class="section-desc">12-column percentage widths for flex children. Each class sets a proportional basis and max inline size. Combine with <code>.hb-flex__wrap</code> on the parent to build row-based layouts.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>flex-basis</th><th>max-inline-size</th><th>% of 12</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="td-class"><code>.hb-flex__1</code></td>  <td class="td-val">8.3333%</td>  <td class="td-val">8.3333%</td>  <td class="td-desc">1 of 12</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__2</code></td>  <td class="td-val">16.6667%</td> <td class="td-val">16.6667%</td> <td class="td-desc">2 of 12</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__3</code></td>  <td class="td-val">25%</td>      <td class="td-val">25%</td>      <td class="td-desc">3 of 12 — quarter</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__4</code></td>  <td class="td-val">33.3333%</td> <td class="td-val">33.3333%</td> <td class="td-desc">4 of 12 — third</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__5</code></td>  <td class="td-val">41.6667%</td> <td class="td-val">41.6667%</td> <td class="td-desc">5 of 12</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__6</code></td>  <td class="td-val">50%</td>      <td class="td-val">50%</td>      <td class="td-desc">6 of 12 — half</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__7</code></td>  <td class="td-val">58.3333%</td> <td class="td-val">58.3333%</td> <td class="td-desc">7 of 12</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__8</code></td>  <td class="td-val">66.6667%</td> <td class="td-val">66.6667%</td> <td class="td-desc">8 of 12 — two-thirds</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__9</code></td>  <td class="td-val">75%</td>      <td class="td-val">75%</td>      <td class="td-desc">9 of 12 — three-quarters</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__10</code></td> <td class="td-val">83.3333%</td> <td class="td-val">83.3333%</td> <td class="td-desc">10 of 12</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__11</code></td> <td class="td-val">91.6667%</td> <td class="td-val">91.6667%</td> <td class="td-desc">11 of 12</td></tr>
+          <tr><td class="td-class"><code>.hb-flex__12</code></td> <td class="td-val">100%</td>     <td class="td-val">100%</td>     <td class="td-desc">12 of 12 — full width</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ALIGNMENT
+  ============================================================ -->
+  <section class="section" id="flex-alignment">
+    <div class="section-header">
+      <h2>Alignment</h2>
+      <span class="tag tag--grid">Grid</span>
+      <span class="tag tag--flex">Flex</span>
+    </div>
+    <p class="section-desc">Alignment classes work across both grid and flex containers. <code>align-items</code> classes are shared between <code>.hb-grid__align--*</code> and <code>.hb-flex__align--*</code>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4" class="subsection-label">align-items — cross-axis alignment of all children (on container)</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__align--start</code> / <code>.hb-grid__align--start</code></td>
+            <td class="td-prop">align-items</td>
+            <td class="td-val">start</td>
+            <td class="td-desc">Children align to the start of the cross axis.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__align--center</code> / <code>.hb-grid__align--center</code></td>
+            <td class="td-prop">align-items</td>
+            <td class="td-val">center</td>
+            <td class="td-desc">Children center on the cross axis.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__align--end</code> / <code>.hb-grid__align--end</code></td>
+            <td class="td-prop">align-items</td>
+            <td class="td-val">end</td>
+            <td class="td-desc">Children align to the end of the cross axis.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__align--stretch</code> / <code>.hb-grid__align--stretch</code></td>
+            <td class="td-prop">align-items</td>
+            <td class="td-val">stretch</td>
+            <td class="td-desc">Children stretch to fill the container height (default).</td>
+          </tr>
+          <tr><td colspan="4" class="subsection-label">align-self — cross-axis alignment of a single child (on item)</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-align-self--start</code></td>
+            <td class="td-prop">align-self</td>
+            <td class="td-val">start</td>
+            <td class="td-desc">Overrides container's align-items for this item only.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-align-self--center</code></td>
+            <td class="td-prop">align-self</td>
+            <td class="td-val">center</td>
+            <td class="td-desc">Vertically centers a single item regardless of siblings.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-align-self--end</code></td>
+            <td class="td-prop">align-self</td>
+            <td class="td-val">end</td>
+            <td class="td-desc">Pins a single item to the end of the cross axis.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-align-self--stretch</code></td>
+            <td class="td-prop">align-self</td>
+            <td class="td-val">stretch</td>
+            <td class="td-desc">Forces a single item to stretch even if siblings don't.</td>
+          </tr>
+          <tr><td colspan="4" class="subsection-label">justify-content — main-axis distribution of children (on flex container)</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__justify--start</code></td>
+            <td class="td-prop">justify-content</td>
+            <td class="td-val">start</td>
+            <td class="td-desc">Children pack toward the start of the main axis.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__justify--center</code></td>
+            <td class="td-prop">justify-content</td>
+            <td class="td-val">center</td>
+            <td class="td-desc">Children center on the main axis.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__justify--end</code></td>
+            <td class="td-prop">justify-content</td>
+            <td class="td-val">end</td>
+            <td class="td-desc">Children pack toward the end.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__justify--between</code></td>
+            <td class="td-prop">justify-content</td>
+            <td class="td-val">space-between</td>
+            <td class="td-desc">First child at start, last at end, equal space between the rest.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__justify--around</code></td>
+            <td class="td-prop">justify-content</td>
+            <td class="td-val">space-around</td>
+            <td class="td-desc">Equal space on each side of every child (half-sized space at edges).</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-flex__justify--evenly</code></td>
+            <td class="td-prop">justify-content</td>
+            <td class="td-val">space-evenly</td>
+            <td class="td-desc">Perfectly equal space between all items and edges.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       MULTI-COLUMN
+  ============================================================ -->
+  <section class="section" id="multicolumn">
+    <div class="section-header">
+      <h2>Multi-Column Utilities</h2>
+      <span class="tag tag--col">Columns</span>
+    </div>
+    <p class="section-desc">CSS multi-column layout — splits continuous text content into multiple columns. Best for long-form text, not for UI card grids.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4" class="subsection-label">Column count (includes 2rem default gap)</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-columns--2</code></td>
+            <td class="td-prop">column-count / column-gap</td>
+            <td class="td-val">2 / 2rem</td>
+            <td class="td-desc">Two-column text flow.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-columns--3</code></td>
+            <td class="td-prop">column-count / column-gap</td>
+            <td class="td-val">3 / 2rem</td>
+            <td class="td-desc">Three-column text flow.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-columns--4</code></td>
+            <td class="td-prop">column-count / column-gap</td>
+            <td class="td-val">4 / 2rem</td>
+            <td class="td-desc">Four-column text flow.</td>
+          </tr>
+          <tr><td colspan="4" class="subsection-label">Gap overrides</td></tr>
+          <tr>
+            <td class="td-class"><code>.hb-columns__gap--1</code> … <code>--4</code></td>
+            <td class="td-prop">column-gap</td>
+            <td class="td-val">1rem – 4rem</td>
+            <td class="td-desc">Override the default 2rem column gap. Add alongside a column-count class.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="example">
+      <strong>Note:</strong> At mobile (&lt;768px) all <code>.hb-columns--*</code> classes collapse to <code>column-count: 1</code>.
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SPACING PREFIXES
+  ============================================================ -->
+  <section class="section" id="spacing-prefixes">
+    <div class="section-header">
+      <h2>Spacing — Prefix Reference</h2>
+      <span class="tag tag--space">Spacing</span>
+    </div>
+    <p class="section-desc">All spacing utilities use <strong>logical properties</strong> — they follow the document's writing direction rather than physical directions. In a standard left-to-right layout, inline = horizontal and block = vertical.</p>
+
+    <div class="prefix-grid">
+      <div class="prefix-group">
+        <div class="prefix-group-title">Margin prefixes</div>
+        <div class="prefix-row"><span class="pr-key">hb-m</span>  <span class="pr-prop">margin</span>               <span class="pr-side">all 4 sides</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-mi</span> <span class="pr-prop">margin-inline</span>        <span class="pr-side">left + right</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-mb</span> <span class="pr-prop">margin-block</span>         <span class="pr-side">top + bottom</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-mis</span><span class="pr-prop">margin-inline-start</span>  <span class="pr-side">left (ltr)</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-mie</span><span class="pr-prop">margin-inline-end</span>    <span class="pr-side">right (ltr)</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-mbs</span><span class="pr-prop">margin-block-start</span>  <span class="pr-side">top</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-mbe</span><span class="pr-prop">margin-block-end</span>    <span class="pr-side">bottom</span></div>
+      </div>
+      <div class="prefix-group">
+        <div class="prefix-group-title">Padding prefixes</div>
+        <div class="prefix-row"><span class="pr-key">hb-p</span>  <span class="pr-prop">padding</span>               <span class="pr-side">all 4 sides</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-pi</span> <span class="pr-prop">padding-inline</span>        <span class="pr-side">left + right</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-pb</span> <span class="pr-prop">padding-block</span>         <span class="pr-side">top + bottom</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-pis</span><span class="pr-prop">padding-inline-start</span>  <span class="pr-side">left (ltr)</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-pie</span><span class="pr-prop">padding-inline-end</span>    <span class="pr-side">right (ltr)</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-pbs</span><span class="pr-prop">padding-block-start</span>  <span class="pr-side">top</span></div>
+        <div class="prefix-row"><span class="pr-key">hb-pbe</span><span class="pr-prop">padding-block-end</span>    <span class="pr-side">bottom</span></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Class</th><th>Property</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-class"><code>.hb-mi--auto</code></td>
+            <td class="td-prop">margin-inline</td>
+            <td class="td-val">auto</td>
+            <td class="td-desc">Centers a block element horizontally. The logical equivalent of <code>margin: 0 auto</code>.</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-mis--auto</code></td>
+            <td class="td-prop">margin-inline-start</td>
+            <td class="td-val">auto</td>
+            <td class="td-desc">Pushes an item to the end of a flex/grid row (right in ltr).</td>
+          </tr>
+          <tr>
+            <td class="td-class"><code>.hb-mie--auto</code></td>
+            <td class="td-prop">margin-inline-end</td>
+            <td class="td-val">auto</td>
+            <td class="td-desc">Pushes an item to the start of a flex/grid row (left in ltr).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SPACING SCALE
+  ============================================================ -->
+  <section class="section" id="spacing-scale">
+    <div class="section-header">
+      <h2>Spacing Scale</h2>
+      <span class="tag tag--space">Spacing</span>
+    </div>
+    <p class="section-desc">All spacing utilities share the same suffix scale. Append any suffix to any prefix listed above. Example: <code>.hb-pbs--2</code> = <code>padding-block-start: 2rem</code>.</p>
+    <div class="scale-grid">
+      <div class="scale-cell"><div class="sc-suffix">--0</div><div class="sc-val">0rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--0-5</div><div class="sc-val">0.5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--1</div><div class="sc-val">1rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--1-5</div><div class="sc-val">1.5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--2</div><div class="sc-val">2rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--2-5</div><div class="sc-val">2.5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--3</div><div class="sc-val">3rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--3-5</div><div class="sc-val">3.5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--4</div><div class="sc-val">4rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--4-5</div><div class="sc-val">4.5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--5</div><div class="sc-val">5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--5-5</div><div class="sc-val">5.5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--6</div><div class="sc-val">6rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--6-5</div><div class="sc-val">6.5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--7</div><div class="sc-val">7rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--7-5</div><div class="sc-val">7.5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--8</div><div class="sc-val">8rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--8-5</div><div class="sc-val">8.5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--9</div><div class="sc-val">9rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--9-5</div><div class="sc-val">9.5rem</div></div>
+      <div class="scale-cell"><div class="sc-suffix">--10</div><div class="sc-val">10rem</div></div>
+    </div>
+    <div class="example" style="margin-block-start:1rem;">
+      <strong>Usage:</strong> <code>hb-{prefix}--{suffix}</code> &nbsp;→&nbsp; e.g. <code>.hb-pis--2</code>, <code>.hb-mbe--4</code>, <code>.hb-pb--1-5</code>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       RESPONSIVE
+  ============================================================ -->
+  <section class="section" id="responsive">
+    <div class="section-header">
+      <h2>Responsive Behavior</h2>
+    </div>
+    <p class="section-desc">At <strong>768px and below</strong>, layout classes collapse to single-column stacks by default. Use the <code>--keep-*</code> escape hatches to override.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>What changes at ≤768px</th><th>Default behavior</th><th>Override class</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-desc"><code>.hb-grid</code>, <code>.hb-grid--2</code> … <code>--12</code></td>
+            <td class="td-desc">Switches to <code>display: block</code> — all children stack vertically.</td>
+            <td class="td-class"><code>.hb-grid--keep-mobile</code></td>
+          </tr>
+          <tr>
+            <td class="td-desc"><code>.hb-flex</code></td>
+            <td class="td-desc">Switches to <code>flex-direction: column</code>.</td>
+            <td class="td-class"><code>.hb-flex--keep-mobile</code></td>
+          </tr>
+          <tr>
+            <td class="td-desc"><code>.hb-columns--2</code>, <code>--3</code>, <code>--4</code></td>
+            <td class="td-desc">Switches to <code>column-count: 1</code> — text reflows to one column.</td>
+            <td class="td-desc">No override class — use custom media query if needed.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
